@@ -1,8 +1,7 @@
 import { Box } from "@mui/material";
 import Link from "next/link";
 
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 import Btn from "@/app/ui/button/Button";
 import AnalyticsCard from "@/app/ui/card/AnalyticsCard";
 import StudentsCard from "@/app/ui/card/StudentsCard";
@@ -32,9 +31,7 @@ export default async function DashboardPage() {
     .slice(0, 3);
 
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <main className="flex min-h-svh flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
+    <main className="flex min-h-svh min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
         <div className="flex items-center justify-between">
           <SidebarTrigger />
         </div>
@@ -116,7 +113,6 @@ export default async function DashboardPage() {
             <QuickActions />
           </section>
         </div>
-      </main>
-    </SidebarProvider>
+    </main>
   );
 }

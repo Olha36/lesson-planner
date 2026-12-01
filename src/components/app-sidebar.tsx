@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 import {
   Sidebar,
@@ -164,6 +167,8 @@ function SettingsIcon() {
 }
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -180,10 +185,13 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenuItem active icon={<DashboardIcon />}>
+            <SidebarMenuItem active={pathname === "/"} icon={<DashboardIcon />}>
               <Link href="/">Dashboard</Link>
             </SidebarMenuItem>
-            <SidebarMenuItem icon={<StudentsIcon />}>
+            <SidebarMenuItem
+              active={pathname.startsWith("/students")}
+              icon={<StudentsIcon />}
+            >
               <Link href="/students">Students</Link>
             </SidebarMenuItem>
             <SidebarMenuItem icon={<LessonsIcon />}>Lessons</SidebarMenuItem>
