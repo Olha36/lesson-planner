@@ -56,8 +56,10 @@ const StyledInputBase = styled(InputBase, {
 
     [theme.breakpoints.up("sm")]: {
       width,
+    },
 
-    
+    "& .MuiInputBase-input:focus": {
+      width: focusedWidth,
     },
   },
 }));

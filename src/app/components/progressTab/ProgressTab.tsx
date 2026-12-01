@@ -12,24 +12,16 @@ import {
 } from "@mui/material";
 
 import { useState } from "react";
+import type { MonthlyProgress } from "@/types/student";
 
 interface ProgressTabProps {
-  overallProgress?: number;
-  monthlyProgress?: {
-    month: string;
-    progress: number;
-  }[];
+  overallProgress: number;
+  monthlyProgress: MonthlyProgress[];
 }
 
-const defaultMonthlyProgress = [
-  { month: "Aug", progress: 42 },
-  { month: "Sep", progress: 65 },
-  { month: "Oct", progress: 75 },
-];
-
 export default function ProgressTab({
-  overallProgress = 75,
-  monthlyProgress = defaultMonthlyProgress,
+  overallProgress,
+  monthlyProgress,
 }: ProgressTabProps) {
   const [period, setPeriod] = useState("");
 
@@ -60,7 +52,7 @@ export default function ProgressTab({
   ].join(" ");
 
   return (
-    <Box className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <Box className="grid grid-cols-1 gap-6">
       <Card variant="outlined" className="rounded-2xl">
         <CardContent className="p-6">
           {/* Header */}
@@ -183,7 +175,7 @@ export default function ProgressTab({
 
                 {/* Chart */}
                 <Box className="flex-1 min-w-0">
-                  <svg
+                  {monthlyProgress.length ? <svg
                     viewBox={`0 0 ${chartWidth} ${chartHeight}`}
                     className="w-full overflow-visible"
                     role="img"
@@ -266,7 +258,11 @@ export default function ProgressTab({
                         fill="#7C3AED"
                       />
                     ))}
-                  </svg>
+                  </svg> : (
+                    <Typography color="text.secondary" className="py-12 text-center">
+                      No monthly progress data yet.
+                    </Typography>
+                  )}
 
                   {/* X-axis labels */}
                   <Box className="flex justify-between mt-3">

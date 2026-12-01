@@ -1,9 +1,10 @@
 import { Box, Card, CardContent, Typography } from "@mui/material";
 import Btn from "@/app/ui/button/Button";
-import type { Lesson } from "@/data/student";
+import { formatDate } from "@/lib/formatters";
+import type { StudentLesson } from "@/types/student";
 
 interface LessonsTabProps {
-  lessons: Lesson[];
+  lessons: StudentLesson[];
 }
 
 export default function LessonsTab({ lessons }: LessonsTabProps) {
@@ -36,8 +37,8 @@ export default function LessonsTab({ lessons }: LessonsTabProps) {
                 </Box>
 
                 <Box className="flex items-center gap-6 text-sm text-gray-500">
-                  <span>{lesson.date}</span>
-                  <span>{lesson.duration}</span>
+                  <span>{formatDate(lesson.date)}</span>
+                  <span>{lesson.durationMinutes} min</span>
                 </Box>
               </Box>
             ))}

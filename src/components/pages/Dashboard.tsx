@@ -1,4 +1,3 @@
-import studentAvatar from "../../../public/avatar.png";
 import { Box } from "@mui/material";
 import Link from "next/link";
 
@@ -9,8 +8,29 @@ import AnalyticsCard from "@/app/ui/card/AnalyticsCard";
 import StudentsCard from "@/app/ui/card/StudentsCard";
 import RecentLessons from "@/app/components/recentLessons/RecentLessons";
 import QuickActions from "@/app/components/quickActions/QuickActions";
+import { getStudents } from "@/data/student-repository";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const students = await getStudents();
+  const totalLessons = students.reduce(
+    (total, student) => total + student.lessons.length,
+    0,
+  );
+  const totalGoals = students.reduce(
+    (total, student) => total + student.goals.length,
+    0,
+  );
+  const averageProgress = students.length
+    ? Math.round(
+        students.reduce((total, student) => total + student.overallProgress, 0) /
+          students.length,
+      )
+    : 0;
+  const recentLessons = students
+    .flatMap((student) => student.lessons.map((lesson) => ({ student, lesson })))
+    .sort((a, b) => b.lesson.date.localeCompare(a.lesson.date))
+    .slice(0, 3);
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -19,9 +39,9 @@ export default function DashboardPage() {
           <SidebarTrigger />
         </div>
 
-        <section className="flex  items-center justify-between">
+        <section className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-extrabold">Welcome back, Olha!👋</h2>
+            <h2 className="text-xl font-extrabold">Welcome back! 👋</h2>
             <p className="mt-3 max-w-2xl text-[var(--color-text-secondary)]">
               Create engaging lessons with AI
             </p>
@@ -31,26 +51,26 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        <section className="grid gap-4 grid-cols-4">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <AnalyticsCard
             subtitle="students"
-            title="12"
-            description="active students"
+            title={String(students.length)}
+            description="in your roster"
           />
           <AnalyticsCard
             subtitle="lessons"
-            title="48"
-            description="created lessons"
+            title={String(totalLessons)}
+            description="recorded lessons"
           />
           <AnalyticsCard
-            subtitle="this week"
-            title="4"
-            description="lessons planned"
+            subtitle="learning goals"
+            title={String(totalGoals)}
+            description="being tracked"
           />
           <AnalyticsCard
-            subtitle="time saved"
-            title="18h"
-            description="this month"
+            subtitle="average progress"
+            title={`${averageProgress}%`}
+            description="across all students"
           />
         </section>
 
@@ -65,62 +85,29 @@ export default function DashboardPage() {
             </Link>
           </div>
 
-          <Box className="grid grid-cols-4 gap-4">
-            <StudentsCard
-              name="Anna"
-              age="16 years old"
-              goal="speaking English"
-              avatar={studentAvatar}
-              lastLesson="Last lesson: 2 days ago"
-            />
-            <StudentsCard
-              name="Anna"
-              age="16 years old"
-              goal="speaking English"
-              avatar={studentAvatar}
-              lastLesson="Last lesson: 2 days ago"
-            />
-            <StudentsCard
-              name="Anna"
-              age="16 years old"
-              goal="speaking English"
-              avatar={studentAvatar}
-              lastLesson="Last lesson: 2 days ago"
-            />
-            <StudentsCard
-              name="Anna"
-              age="16 years old"
-              goal="speaking English"
-              avatar={studentAvatar}
-              lastLesson="Last lesson: 2 days ago"
-            />
+          <Box className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {students.slice(0, 4).map((student) => (
+              <StudentsCard key={student.id} student={student} />
+            ))}
           </Box>
         </section>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]">
           <section className="min-w-0">
             <h2 className="mb-3 text-base font-semibold">Recent Lessons</h2>
-            <RecentLessons
-              unitName="Life Changes"
-              studentName="Anna"
-              level="B1"
-              avatar={studentAvatar}
-              grammarTopic="Present Simple"
-            />
-            <RecentLessons
-              unitName="Technology in our life"
-              studentName="Christian"
-              level="B2"
-              avatar={studentAvatar}
-              grammarTopic="Present Perfect"
-            />
-            <RecentLessons
-              unitName="Travel Experiences"
-              studentName="Nika"
-              level="B2+"
-              avatar={studentAvatar}
-              grammarTopic="Modals"
-            />
+            {recentLessons.length ? (
+              recentLessons.map(({ student, lesson }) => (
+                <RecentLessons
+                  key={lesson.id}
+                  student={student}
+                  lesson={lesson}
+                />
+              ))
+            ) : (
+              <p className="rounded-xl border border-gray-200 bg-white p-5 text-sm text-gray-600">
+                No lessons yet. Add a lesson to see it here.
+              </p>
+            )}
 
             <Btn text="See all lessons" fullWidth={true} className="mt-3" />
           </section>

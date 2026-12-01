@@ -1,55 +1,60 @@
 "use client";
-import type { Notes } from "@/data/student";
+import { formatDate } from "@/lib/formatters";
+import type { StudentNote } from "@/types/student";
+import { Box, Card, CardContent, Typography } from "@mui/material";
 
 import NoteAltOutlinedIcon from "@mui/icons-material/NoteAltOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import OptionsMenu from "@/app/ui/optionsMenu/optionsmenu";
+import Btn from "@/app/ui/button/Button";
 
 type StudentNotesProps = {
-  notes: Notes[];
+  notes: StudentNote[];
 };
 
 export default function StudentsNotes({ notes }: StudentNotesProps) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      {/* Header */}
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
-            <NoteAltOutlinedIcon className="text-purple-600" />
-          </div>
+    <Card variant="outlined" className="rounded-2xl">
+      <CardContent className="p-6">
+        <Box className="mb-5 flex items-center justify-between gap-4">
+          <Box className="flex items-center gap-3">
+            <Box className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100">
+              <NoteAltOutlinedIcon className="text-purple-600" />
+            </Box>
 
-          <h2 className="text-lg font-semibold text-gray-900">Student Notes</h2>
-        </div>
+            <Typography variant="h6" className="font-semibold">
+              Student Notes
+            </Typography>
+          </Box>
 
-        <button
-          type="button"
-          className="flex items-center gap-1 rounded-full bg-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-purple-700"
-        >
-          <AddIcon fontSize="small" />
-          Add note
-        </button>
-      </div>
+          <Btn text="Add note" startIcon={<AddIcon fontSize="small" />} />
+        </Box>
 
-      {/* Notes list */}
-      <div className="flex flex-col gap-3">
-        {notes.map((note) => (
-          <div
-            key={note.id}
-            className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 rounded-xl bg-purple-50/80 px-4 py-3"
-          >
-            <p className="text-sm leading-5 text-gray-800">
-              {note.description}
-            </p>
+        <Box className="flex flex-col gap-3">
+          {notes.map((note) => (
+            <Box
+              key={note.id}
+              className="grid grid-cols-1 items-center gap-3 rounded-xl bg-purple-50/80 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-4"
+            >
+              <Typography variant="body2" className="leading-5 text-gray-800">
+                {note.description}
+              </Typography>
 
-            <span className="whitespace-nowrap text-xs text-gray-500">
-              {note.date}
-            </span>
+              <Typography
+                component="time"
+                dateTime={note.createdAt}
+                variant="caption"
+                color="text.secondary"
+                className="whitespace-nowrap"
+              >
+                {formatDate(note.createdAt)}
+              </Typography>
 
-           <OptionsMenu />
-          </div>
-        ))}
-      </div>
-    </div>
+              <OptionsMenu />
+            </Box>
+          ))}
+        </Box>
+      </CardContent>
+    </Card>
   );
 }

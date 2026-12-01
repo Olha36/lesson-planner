@@ -1,42 +1,40 @@
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
+import Link from "next/link";
+import { formatDate } from "@/lib/formatters";
+import type { Student, StudentLesson } from "@/types/student";
 
-type StudentsCardProps = {
-  unitName: string;
-  studentName: string;
-  level: string;
-  avatar: StaticImageData;
-  grammarTopic: string;
-};
-
-const RecentLessons = ({
-  unitName,
-  studentName,
-  level,
-  avatar,
-  grammarTopic,
-}: StudentsCardProps) => {
+export default function RecentLessons({
+  lesson,
+  student,
+}: {
+  lesson: StudentLesson;
+  student: Student;
+}) {
   return (
-    <div className="recent-lessons">
+    <Link href={`/students/${student.id}?tab=lessons`} className="recent-lessons block">
       <article className="recent-lesson-row">
         <Image
-          src={avatar}
-          alt={`${studentName} avatar`}
+          src={student.avatarUrl}
+          alt=""
+          width={38}
+          height={38}
           className="recent-lesson-avatar"
         />
         <div className="recent-lesson-copy">
-          <h3 className="truncate">{unitName}</h3>
+          <h3 className="truncate">{lesson.title}</h3>
           <div className="recent-lesson-meta">
-            <span>{studentName}</span>
+            <span>{student.name}</span>
             <span aria-hidden="true">·</span>
-            <span>{level}</span>
+            <span>{student.level}</span>
             <span aria-hidden="true">·</span>
-            <span>{grammarTopic}</span>
+            <span>{lesson.subtitle}</span>
           </div>
         </div>
-        <time className="recent-lesson-date">13.08.2026</time>
-        <span className="recent-lesson-duration">60 min</span>
+        <time className="recent-lesson-date" dateTime={lesson.date}>
+          {formatDate(lesson.date)}
+        </time>
+        <span className="recent-lesson-duration">{lesson.durationMinutes} min</span>
       </article>
-    </div>
+    </Link>
   );
-};
-export default RecentLessons;
+}

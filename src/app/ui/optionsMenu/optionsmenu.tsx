@@ -9,6 +9,8 @@ const options = ["Edit", "Delete"];
 const ITEM_HEIGHT = 48;
 
 export default function OptionsMenu() {
+  const menuId = React.useId();
+  const buttonId = `${menuId}-button`;
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -22,8 +24,8 @@ export default function OptionsMenu() {
     <div>
       <IconButton
         aria-label="more"
-        id="long-button"
-        aria-controls={open ? "long-menu" : undefined}
+        id={buttonId}
+        aria-controls={open ? menuId : undefined}
         aria-expanded={open}
         aria-haspopup="true"
         onClick={handleClick}
@@ -31,7 +33,7 @@ export default function OptionsMenu() {
         <MoreVertIcon />
       </IconButton>
       <Menu
-        id="long-menu"
+        id={menuId}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
@@ -43,14 +45,13 @@ export default function OptionsMenu() {
             },
           },
           list: {
-            "aria-labelledby": "long-button",
+            "aria-labelledby": buttonId,
           },
         }}
       >
         {options.map((option) => (
           <MenuItem
             key={option}
-            selected={option === "Pyxis"}
             onClick={handleClose}
           >
             {option}

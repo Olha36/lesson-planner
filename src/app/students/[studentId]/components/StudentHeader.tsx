@@ -1,30 +1,24 @@
-'use client'
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
 import { Box, Typography } from "@mui/material";
 import Btn from "@/app/ui/button/Button";
-
-interface StudentHeaderProps {
-  studentId: string;
-  name: string;
-  level: string;
-  age: number;
-}
+import type { Student } from "@/types/student";
 
 export default function StudentHeader({
-  studentId,
-  name,
-  level,
-  age,
-}: StudentHeaderProps) {
+  student,
+}: {
+  student: Student;
+}) {
   return (
-    <Box className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-      <Box className="flex items-center gap-4">
+    <Box className="flex w-full flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <Box className="flex min-w-0 items-center gap-4 self-start">
         <Box className="relative w-20 h-20 shrink-0 overflow-hidden rounded-full">
           <Image
-            src="/avatar.png"
-            alt={`${name}'s avatar`}
+            src={student.avatarUrl}
+            alt={`${student.name}'s avatar`}
             fill
             sizes="80px"
             className="object-cover"
@@ -33,11 +27,11 @@ export default function StudentHeader({
 
         <Box>
           <Typography variant="h4" component="h1" className="font-semibold">
-            {name}
+            {student.name}
           </Typography>
 
           <Typography variant="body2" color="text.secondary" className="mt-1">
-            {age} years old · {level} · Speaking focus
+            {student.age} years old · {student.level} · {student.focus} focus
           </Typography>
         </Box>
       </Box>
@@ -45,9 +39,9 @@ export default function StudentHeader({
       <Btn
         text="Edit profile"
         component={Link}
-        href={`/students/${studentId}/edit`}
+        href={`/students/${student.id}/edit`}
         variant="outlined"
-        className="self-start sm:self-auto"
+        className="self-start shrink-0 sm:self-auto"
       />
     </Box>
   );

@@ -3,15 +3,16 @@ import { AppSidebar } from "../app-sidebar";
 import { SidebarProvider, SidebarTrigger } from "../ui/sidebar";
 import SearchAppBar from "../ui/search";
 import StudentsCard from "@/app/ui/card/StudentsCard";
-import { Box, Link } from "@mui/material";
-import studentAvatar from "../../../public/avatar.png";
+import { Box } from "@mui/material";
 import MultipleSelect from "../ui/dropdown";
 import BasicDatePicker from "../ui/basicDatePicker";
 import SortSelect from "../ui/sortBy";
 
-import {students} from "@/data/student";
+import { getStudents } from "@/data/student-repository";
 
-export default function StudentsPage() {
+export default async function StudentsPage() {
+  const students = await getStudents();
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -27,7 +28,7 @@ export default function StudentsPage() {
               <Btn text="+ Add New Student"></Btn>
               <SearchAppBar
                 placeholderText="Search students by name"
-                width="500px"
+                width="min(100%, 500px)"
               />
             </div>
           </div>
@@ -44,40 +45,15 @@ export default function StudentsPage() {
             </div>
           </div>
 
-          {students.map((student) => (
-            <Link key={student.id} href={`/students/${student.id}`}>
-              <Box className="grid grid-cols-4 gap-4 mt-5">
-                <StudentsCard
-                  name="Anna"
-                  age="16 years old"
-                  goal="speaking English"
-                  avatar={studentAvatar}
-                  lastLesson="Last lesson: 2 days ago"
-                />
-                <StudentsCard
-                  name="Anna"
-                  age="16 years old"
-                  goal="speaking English"
-                  avatar={studentAvatar}
-                  lastLesson="Last lesson: 2 days ago"
-                />
-                <StudentsCard
-                  name="Anna"
-                  age="16 years old"
-                  goal="speaking English"
-                  avatar={studentAvatar}
-                  lastLesson="Last lesson: 2 days ago"
-                />
-                <StudentsCard
-                  name="Anna"
-                  age="16 years old"
-                  goal="speaking English"
-                  avatar={studentAvatar}
-                  lastLesson="Last lesson: 2 days ago"
-                />
-              </Box>
-            </Link>
-          ))}
+          <Box className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {students.length ? (
+              students.map((student) => (
+                <StudentsCard key={student.id} student={student} />
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">No students yet. Add a student to get started.</p>
+            )}
+          </Box>
         </section>
       </main>
     </SidebarProvider>
