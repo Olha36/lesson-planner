@@ -7,6 +7,7 @@ import StudentOverview from "./components/StudentOverview";
 import LessonsTab from "@/app/components/lessonsTab/LessonsTab";
 import ProgressTab from "@/app/components/progressTab/ProgressTab";
 import StudentsNotes from "@/app/components/studentsNotes/StudentsNotes";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 
 interface StudentPageProps {
   params: Promise<{
@@ -39,32 +40,40 @@ export default async function StudentPage({
     : "overview";
 
   return (
-    <Box className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <StudentHeader student={student} />
+    <>
+      <div className="flex min-h-svh min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
+        <div className="flex items-center justify-between">
+          <SidebarTrigger />
+        </div>
+      </div>
 
-      <StudentTabs studentId={studentId} activeTab={activeTab} />
+      <Box className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
+        <StudentHeader student={student} />
 
-      {activeTab === "overview" && <StudentOverview student={student} />}
+        <StudentTabs studentId={studentId} activeTab={activeTab} />
 
-      {activeTab === "lessons" && <LessonsTab lessons={student.lessons} />}
+        {activeTab === "overview" && <StudentOverview student={student} />}
 
-      {activeTab === "progress" && (
-        <ProgressTab
-          overallProgress={student.overallProgress}
-          monthlyProgress={student.monthlyProgress}
-        />
-      )}
+        {activeTab === "lessons" && <LessonsTab lessons={student.lessons} />}
 
-      {activeTab === "notes" &&
-        (student.notes.length ? (
-          <StudentsNotes notes={student.notes} />
-        ) : (
-          <TabPlaceholder
-            title="Notes"
-            description="No notes yet. Add the first note to keep track of this student's progress."
+        {activeTab === "progress" && (
+          <ProgressTab
+            overallProgress={student.overallProgress}
+            monthlyProgress={student.monthlyProgress}
           />
-        ))}
-    </Box>
+        )}
+
+        {activeTab === "notes" &&
+          (student.notes.length ? (
+            <StudentsNotes notes={student.notes} />
+          ) : (
+            <TabPlaceholder
+              title="Notes"
+              description="No notes yet. Add the first note to keep track of this student's progress."
+            />
+          ))}
+      </Box>
+    </>
   );
 }
 

@@ -1,4 +1,10 @@
-import { Box, Card, CardContent, LinearProgress, Typography } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  LinearProgress,
+  Typography,
+} from "@mui/material";
 import { formatDate } from "@/lib/formatters";
 import type { Student } from "@/types/student";
 
@@ -20,7 +26,11 @@ export default function StudentOverview({ student }: { student: Student }) {
             <ProfileField label="Learning goal" value={student.learningGoal} />
             <ProfileField
               label="Areas to improve"
-              value={student.weaknesses.length ? student.weaknesses.join(", ") : "Not set"}
+              value={
+                student.weaknesses.length
+                  ? student.weaknesses.join(", ")
+                  : "Not set"
+              }
             />
             <Box className="sm:col-span-2">
               <ProfileField
@@ -67,7 +77,9 @@ export default function StudentOverview({ student }: { student: Student }) {
               ))}
             </Box>
           ) : (
-            <Typography color="text.secondary">No learning goals yet.</Typography>
+            <Typography color="text.secondary">
+              No learning goals yet.
+            </Typography>
           )}
         </CardContent>
       </Card>

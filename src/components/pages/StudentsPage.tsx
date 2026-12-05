@@ -13,7 +13,7 @@ export default async function StudentsPage() {
   const students = await getStudents();
 
   return (
-    <main className="flex min-h-svh min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
+    <div className="flex min-h-svh min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
       <div className="flex items-center justify-between">
         <SidebarTrigger />
       </div>
@@ -54,6 +54,6 @@ export default async function StudentsPage() {
           )}
         </Box>
       </section>
-    </main>
+    </div>
   );
 }
