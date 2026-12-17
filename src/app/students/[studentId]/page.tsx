@@ -41,7 +41,7 @@ export default async function StudentPage({
 
   return (
     <>
-      <div className="flex min-h-svh min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-6 bg-[var(--color-background-light)] p-6">
         <div className="flex items-center justify-between">
           <SidebarTrigger />
         </div>

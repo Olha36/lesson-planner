@@ -194,17 +194,11 @@ export function AppSidebar() {
             >
               <Link href="/students">Students</Link>
             </SidebarMenuItem>
-            <SidebarMenuItem icon={<LessonsIcon />}>Lessons</SidebarMenuItem>
-            <SidebarMenuItem icon={<ResourcesIcon />}>
-              Resources
-            </SidebarMenuItem>
-            <SidebarMenuItem icon={<TextbooksIcon />}>
-              Textbooks
-            </SidebarMenuItem>
-            <SidebarMenuItem icon={<TemplatesIcon />}>
-              Templates
-            </SidebarMenuItem>
-            <SidebarMenuItem icon={<SettingsIcon />}>Settings</SidebarMenuItem>
+            <SidebarMenuItem active={pathname.startsWith("/lessons")} icon={<LessonsIcon />}><Link href="/lessons">Lessons</Link></SidebarMenuItem>
+            <SidebarMenuItem active={pathname.startsWith("/resources")} icon={<ResourcesIcon />}><Link href="/resources">Resources</Link></SidebarMenuItem>
+            <SidebarMenuItem active={pathname.startsWith("/textbooks")} icon={<TextbooksIcon />}><Link href="/textbooks">Textbooks</Link></SidebarMenuItem>
+            <SidebarMenuItem active={pathname.startsWith("/templates")} icon={<TemplatesIcon />}><Link href="/templates">Templates</Link></SidebarMenuItem>
+            <SidebarMenuItem active={pathname.startsWith("/settings")} icon={<SettingsIcon />}><Link href="/settings">Settings</Link></SidebarMenuItem>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
