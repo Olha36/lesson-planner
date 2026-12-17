@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import Btn from "@/app/ui/button/Button";
+import NewLessonButton from "@/components/pages/NewLessonButton";
 import AnalyticsCard from "@/app/ui/card/AnalyticsCard";
 import StudentsCard from "@/app/ui/card/StudentsCard";
 import RecentLessons from "@/app/components/recentLessons/RecentLessons";
@@ -44,7 +45,7 @@ export default async function DashboardPage() {
             </p>
           </div>
           <div>
-            <Btn text="+ New Lesson" />
+            <NewLessonButton />
           </div>
         </section>
 
